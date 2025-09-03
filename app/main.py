@@ -1,10 +1,21 @@
 from fastapi import FastAPI, status
+from contextlib import asynccontextmanager
+from app.database import sessionmanager
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    if sessionmanager._engine is not None:
+        # Close the DB connection
+        await sessionmanager.close()
 
 
 app = FastAPI(
     title="Blog API",
     description="An API for managing blog posts",
-    version="0.1.0"
+    version="0.1.0",
+    lifespan=lifespan
 )
 
 
