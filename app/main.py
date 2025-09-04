@@ -1,6 +1,7 @@
 from fastapi import FastAPI, status
 from contextlib import asynccontextmanager
 from app.database import sessionmanager
+from .api import register_routes
 
 
 @asynccontextmanager
@@ -17,6 +18,8 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan
 )
+
+register_routes(app)
 
 
 @app.get("/", status_code=status.HTTP_200_OK)

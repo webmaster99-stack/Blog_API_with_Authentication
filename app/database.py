@@ -1,6 +1,8 @@
 import contextlib
 import os
 from typing import Any, AsyncIterator
+
+from fastapi import Depends
 from sqlalchemy.ext.asyncio import (
     AsyncConnection,
     AsyncSession,
@@ -9,6 +11,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 from dotenv import load_dotenv
+from typing import Annotated
 
 load_dotenv()
 
@@ -63,3 +66,6 @@ sessionmanager = DatabaseSessionManager(os.getenv("DATABASE_URL"), {"echo": True
 async def get_db_session():
     async with sessionmanager.session() as session:
         yield session
+
+
+DbSession = Annotated[AsyncSession, Depends(get_db_session)]
