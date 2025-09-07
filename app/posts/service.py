@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from fastapi import status, HTTPException
 from .schema import PostCreate, PostResponse, PostUpdate
 from app.models.post import Post
@@ -83,6 +84,8 @@ async def edit_post(post_id: int, post_update: PostUpdate, db: AsyncSession, use
 
         for key, value in update_data.items():
             setattr(post, key, value)
+
+        post.updated_at = datetime.now(timezone.utc)
 
         await db.commit()
         await db.refresh(post)
